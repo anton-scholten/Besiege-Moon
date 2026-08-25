@@ -63,14 +63,6 @@ namespace MoonMod
             Mod.SetTint(MeshR, new Color(col.r, col.g, col.b, 1f));
         }
 
-        public override void OnSimulateStart()
-        {
-            // Besiege keeps this behaviour between runs; without this the second run
-            // reads the mapper on frame one.
-            hasStarted = false;
-            startFrames = 0;
-        }
-
         public override void OnSimulateStop()
         {
             Mod.GravSpheres.Clear();

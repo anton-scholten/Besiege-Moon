@@ -127,16 +127,18 @@ not add one without asking.
 ## What was wrong with it
 
 The 2018 assembly was recovered faithfully, and then five real defects in it were
-fixed. Read this before "simplifying" any of it back. Each fix shows up in the
+fixed. Read this before "simplifying" any of it back.
+
+(An earlier pass on this repo also claimed the moon block "only attracted on the
+first simulation run" and added `OnSimulateStart` resets for it. **That was wrong**
+and both have been removed. `Machine.StartSimulation` does
+`tempSim = Instantiate(buildingMachine, ...)` and `Machine.DestroySimMachine` does
+`Destroy(simulationClone.gameObject)`, so the machine that simulates is built fresh
+each run and torn down at the end of it. A sim behaviour's private fields — which
+Unity does not serialise, so `Instantiate` does not copy them — start at their
+defaults every run.) Each fix shows up in the
 IL comparison as a difference in exactly the method it was made in — see
 [docs/RECOVERY.md](docs/RECOVERY.md).
-
-**The moon block only attracted anything on the first simulation run.** Besiege
-keeps the machine, and so these behaviours, alive when you stop simulating, but
-`OnSimulateStop` emptied `Mod.GravSpheres` while `hasStarted` stayed `true`
-forever. From the second run on, the moon was never re-registered and pulled
-nothing at all; the only way back was reloading the machine. Both behaviours now
-wind `hasStarted`/`startFrames` back in `OnSimulateStart`.
 
 **The atmosphere was never put back.** `Physics.gravity`,
 `RenderSettings.ambientLight` and `ambientIntensity` are global and were written
@@ -165,6 +167,12 @@ settings that are global, from a component attached to every rigidbody in the
 level, so a level with a few hundred bodies wrote a few hundred identical
 `Atmo: 0.75` lines to the mod console each time anything crossed a boundary. The
 log is gone.
+
+**A `Moon` on a level body does outlive the run, and that one is real.** Only the
+machine's simulation clone is destroyed; the `Moon` components `Mod` adds to
+scenery, entities and other bodies are ordinary scene objects that persist. There
+is no `OnSimulateStop` on `SimBehaviour`, so `Moon.FixedUpdate` undoes its own
+per-run state on the first frame it sees `isSimulating` go false.
 
 **Neither block declared any adding points, so nothing could be built on them
 and whatever you tried landed inside them.** Both had `hasAddingPoint="true"` and

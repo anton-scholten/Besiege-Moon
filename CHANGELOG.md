@@ -7,8 +7,6 @@ with that version load and behave as they did, apart from the fixes.
 
 **Fixed**
 
-- The Moon block only attracted anything on the first simulation run. From the
-  second run on it was silently inert until the machine was reloaded.
 - Flying above the ceiling left gravity at zero and the level pitch dark for the
   rest of the session — the build area, later runs and later levels included.
   Everything the atmosphere changes is now put back when you stop simulating.

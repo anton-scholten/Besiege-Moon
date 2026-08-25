@@ -40,8 +40,9 @@ namespace MoonMod
         {
             if (!isSimulating)
             {
-                // Besiege keeps this behaviour between runs, so the last run's state
-                // has to be undone here; nothing else will.
+                // A Moon on a level body outlives the run (only the machine's sim
+                // clone is destroyed), so the last run's state must be undone here.
+                // There is no OnSimulateStop on SimBehaviour to do it from.
                 if (hasStarted)
                 {
                     hasStarted = false;

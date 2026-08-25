@@ -143,15 +143,6 @@ namespace MoonMod
             }
         }
 
-        public override void OnSimulateStart()
-        {
-            // Besiege keeps this behaviour between runs while OnSimulateStop empties
-            // GravSpheres, so without this the moon is registered on the first run
-            // only and attracts nothing ever again.
-            hasStarted = false;
-            startFrames = 0;
-        }
-
         public override void OnSimulateStop()
         {
             Mod.GravSpheres.Clear();
