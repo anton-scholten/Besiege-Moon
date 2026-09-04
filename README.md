@@ -1,12 +1,14 @@
 # Besiege Moon
 
-Moons and gravity guns, in [Besiege](https://store.steampowered.com/app/346010/Besiege/).
+<img src="Moon/Resources/MoonMod.png" alt="thumbnail" width="200" align="right">
 
-![Three coloured moons hanging over the ground](Promo_1.jpg)
+Moons and gravity guns, in [Besiege](https://store.steampowered.com/app/346010/Besiege/).
 
 Two blocks that bend gravity. Everything in the level feels them, not just your
 machine: the enemy, the scenery, arrows, debris, and other people's machines in
 multiplayer.
+
+<br clear="right">
 
 ## Install
 
@@ -40,6 +42,8 @@ Aim it, press the key, and it fires a sphere. The sphere fades in, pulls everyth
 | Color | Colour of the sphere |
 
 ## Moon
+
+![Three coloured moons hanging over the ground](Promo_1.jpg)
 
 ![The moon block and its options, with a magenta moon above](Promo_4.jpg)
 
@@ -75,3 +79,7 @@ Details land in `Player.log` and in the in-game console with `show_logs true`.
 
 AI agent? see [AGENTS.md](AGENTS.md) for layout, build, and any relevant info.
 [docs/MODDING-NOTES.md](docs/MODDING-NOTES.md) has some info on Besiege's modding API.
+
+## Licence
+
+GPL-3.0. Besiege is Spiderling Studios'; nothing of theirs is redistributed here.
