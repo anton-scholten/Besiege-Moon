@@ -1,8 +1,8 @@
 # Besiege Moon
 
-<img src="Moon/Resources/MoonMod.png" alt="thumbnail" width="200" align="right">
+<img src="Moon/Resources/MoonMod.png" alt="Besiege Moon mod logo" width="200" align="right">
 
-Moons and gravity guns, in [Besiege](https://store.steampowered.com/app/346010/Besiege/).
+Moons and gravity guns, a mod for [Besiege](https://store.steampowered.com/app/346010/Besiege/).
 
 Two blocks that bend gravity. Everything in the level feels them, not just your
 machine: the enemy, the scenery, arrows, debris, and other people's machines in
