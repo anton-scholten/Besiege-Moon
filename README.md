@@ -8,6 +8,8 @@ Two blocks that bend gravity. Everything in the level feels them, not just your
 machine: the enemy, the scenery, arrows, debris, and other people's machines in
 multiplayer.
 
+**[Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=1655755922)**
+
 <br clear="right">
 
 ## Install
